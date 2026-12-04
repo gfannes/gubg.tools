@@ -30,11 +30,11 @@ left = ["mode", "diagnostics"]
 center = ["file-name"]
 right = ["selections", "file-type", "file-encoding", "position-percentage", "position"]
 
-# Closing an impossible buffer path flushes queued saves without closing any buffer.
-# Shell expansion then waits for transcii before Helix reloads the file.
+# The local Helix build flushes saves and exports the file path and selections for :pipe-to.
+# Run transcii once via shell expansion, then reload after it finishes.
 [keys.normal]
-"A-minus" = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -O -1}", ":reload"]
-"A-=" = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -O 1}", ":reload"]
+"A-minus" = [":write", ":pipe-to true", ":echo %sh{transcii -O -1}", ":reload"]
+"A-=" = [":write", ":pipe-to true", ":echo %sh{transcii -O 1}", ":reload"]
 g = { a = "code_action", o = "goto_last_accessed_file" }
 ret = ["move_line_down", "goto_first_nonwhitespace"] # Maps the enter key to move to start of next line
 D = "delete_char_backward"
@@ -42,7 +42,7 @@ minus = { a = ":format", w = ":reflow 130", y = [":insert-output gubg.snippet st
 C-q = ":write-quit-all"
 C-s = ":write"
 C-w = ":buffer-close"
-C-t = { u = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -e 0}", ":reload"], U = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -e 1}", ":reload"], minus = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s -}", ":reload"], t = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s TODO}", ":reload"], q = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s QUESTION}", ":reload"], g = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s GO}", ":reload"], h = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s HANDLED}", ":reload"], p = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s PLANNED}", ":reload"], a = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s ASSIGNED}", ":reload"], b = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s BLOCKED}", ":reload"], i = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s INFO}", ":reload"], w = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s WIP}", ":reload"], c = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s CANCELED}", ":reload"], d = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s DONE}", ":reload"] }
+C-t = { u = [":write", ":pipe-to true", ":echo %sh{transcii -e 0}", ":reload"], U = [":write", ":pipe-to true", ":echo %sh{transcii -e 1}", ":reload"], minus = [":write", ":pipe-to true", ":echo %sh{transcii -s -}", ":reload"], t = [":write", ":pipe-to true", ":echo %sh{transcii -s TODO}", ":reload"], q = [":write", ":pipe-to true", ":echo %sh{transcii -s QUESTION}", ":reload"], g = [":write", ":pipe-to true", ":echo %sh{transcii -s GO}", ":reload"], h = [":write", ":pipe-to true", ":echo %sh{transcii -s HANDLED}", ":reload"], p = [":write", ":pipe-to true", ":echo %sh{transcii -s PLANNED}", ":reload"], a = [":write", ":pipe-to true", ":echo %sh{transcii -s ASSIGNED}", ":reload"], b = [":write", ":pipe-to true", ":echo %sh{transcii -s BLOCKED}", ":reload"], i = [":write", ":pipe-to true", ":echo %sh{transcii -s INFO}", ":reload"], w = [":write", ":pipe-to true", ":echo %sh{transcii -s WIP}", ":reload"], c = [":write", ":pipe-to true", ":echo %sh{transcii -s CANCELED}", ":reload"], d = [":write", ":pipe-to true", ":echo %sh{transcii -s DONE}", ":reload"] }
 C-g = { d = ":open %sh{daily create day}", D = ":open %sh{daily create day 1}", p = ":open %sh{daily open day -1}", v = ":open %sh{daily create week -1}", w = ":open %sh{daily create week}", W = ":open %sh{daily create week 1}", m = ":open %sh{daily create month}", M = ":open %sh{daily create month 1}", f = ":open /home/geertf/.config/champ/fui.zon" }
 # Limited set of original window mode
 C-v = { w = "rotate_view", s = "hsplit", v = "vsplit", q = "wclose", o = "wonly"}
@@ -50,9 +50,9 @@ H = ":buffer-previous"
 L = ":buffer-next"
 
 [keys.select]
-"A-minus" = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -O -1}", ":reload"]
-"A-=" = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -O 1}", ":reload"]
-C-t = { u = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -e 0}", ":reload"], U = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -e 1}", ":reload"], minus = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s -}", ":reload"], t = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s TODO}", ":reload"], q = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s QUESTION}", ":reload"], g = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s GO}", ":reload"], h = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s HANDLED}", ":reload"], p = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s PLANNED}", ":reload"], a = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s ASSIGNED}", ":reload"], b = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s BLOCKED}", ":reload"], i = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s INFO}", ":reload"], w = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s WIP}", ":reload"], c = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s CANCELED}", ":reload"], d = [":write", ":buffer-close /dev/null/transcii-save-barrier", ":echo %sh{transcii -s DONE}", ":reload"] }
+"A-minus" = [":write", ":pipe-to true", ":echo %sh{transcii -O -1}", ":reload"]
+"A-=" = [":write", ":pipe-to true", ":echo %sh{transcii -O 1}", ":reload"]
+C-t = { u = [":write", ":pipe-to true", ":echo %sh{transcii -e 0}", ":reload"], U = [":write", ":pipe-to true", ":echo %sh{transcii -e 1}", ":reload"], minus = [":write", ":pipe-to true", ":echo %sh{transcii -s -}", ":reload"], t = [":write", ":pipe-to true", ":echo %sh{transcii -s TODO}", ":reload"], q = [":write", ":pipe-to true", ":echo %sh{transcii -s QUESTION}", ":reload"], g = [":write", ":pipe-to true", ":echo %sh{transcii -s GO}", ":reload"], h = [":write", ":pipe-to true", ":echo %sh{transcii -s HANDLED}", ":reload"], p = [":write", ":pipe-to true", ":echo %sh{transcii -s PLANNED}", ":reload"], a = [":write", ":pipe-to true", ":echo %sh{transcii -s ASSIGNED}", ":reload"], b = [":write", ":pipe-to true", ":echo %sh{transcii -s BLOCKED}", ":reload"], i = [":write", ":pipe-to true", ":echo %sh{transcii -s INFO}", ":reload"], w = [":write", ":pipe-to true", ":echo %sh{transcii -s WIP}", ":reload"], c = [":write", ":pipe-to true", ":echo %sh{transcii -s CANCELED}", ":reload"], d = [":write", ":pipe-to true", ":echo %sh{transcii -s DONE}", ":reload"] }
 
 [keys.insert]
 C-space = "completion"
