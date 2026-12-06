@@ -33,8 +33,7 @@ right = ["selections", "file-type", "file-encoding", "position-percentage", "pos
 # The local Helix build flushes saves and exports the file path and selections for :pipe-to.
 # Run transcii once via shell expansion, then reload after it finishes.
 [keys.normal]
-"A-minus" = [":write", ":pipe-to true", ":echo %sh{transcii -O -1}", ":reload"]
-"A-=" = [":write", ":pipe-to true", ":echo %sh{transcii -O 1}", ":reload"]
+C-h = { o = [":write", ":pipe-to true", ":echo %sh{transcii -O -1}", ":reload"], O = [":write", ":pipe-to true", ":echo %sh{transcii -O 1}", ":reload"] }
 g = { a = "code_action", o = "goto_last_accessed_file" }
 ret = ["move_line_down", "goto_first_nonwhitespace"] # Maps the enter key to move to start of next line
 D = "delete_char_backward"
@@ -50,8 +49,7 @@ H = ":buffer-previous"
 L = ":buffer-next"
 
 [keys.select]
-"A-minus" = [":write", ":pipe-to true", ":echo %sh{transcii -O -1}", ":reload"]
-"A-=" = [":write", ":pipe-to true", ":echo %sh{transcii -O 1}", ":reload"]
+C-h = { o = [":write", ":pipe-to true", ":echo %sh{transcii -O -1}", ":reload"], O = [":write", ":pipe-to true", ":echo %sh{transcii -O 1}", ":reload"] }
 C-t = { u = [":write", ":pipe-to true", ":echo %sh{transcii -e 0}", ":reload"], U = [":write", ":pipe-to true", ":echo %sh{transcii -e 1}", ":reload"], minus = [":write", ":pipe-to true", ":echo %sh{transcii -s -}", ":reload"], t = [":write", ":pipe-to true", ":echo %sh{transcii -s TODO}", ":reload"], q = [":write", ":pipe-to true", ":echo %sh{transcii -s QUESTION}", ":reload"], g = [":write", ":pipe-to true", ":echo %sh{transcii -s GO}", ":reload"], h = [":write", ":pipe-to true", ":echo %sh{transcii -s HANDLED}", ":reload"], p = [":write", ":pipe-to true", ":echo %sh{transcii -s PLANNED}", ":reload"], a = [":write", ":pipe-to true", ":echo %sh{transcii -s ASSIGNED}", ":reload"], b = [":write", ":pipe-to true", ":echo %sh{transcii -s BLOCKED}", ":reload"], i = [":write", ":pipe-to true", ":echo %sh{transcii -s INFO}", ":reload"], w = [":write", ":pipe-to true", ":echo %sh{transcii -s WIP}", ":reload"], c = [":write", ":pipe-to true", ":echo %sh{transcii -s CANCELED}", ":reload"], d = [":write", ":pipe-to true", ":echo %sh{transcii -s DONE}", ":reload"] }
 
 [keys.insert]
